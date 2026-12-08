@@ -1,13 +1,13 @@
 {
-  "image": "ghcr.io/secunit404/bookorbit-patched:v3.11.0",
-  "tag": "v3.11.0",
-  "upstream": "bookorbit/bookorbit@v3.11.0",
-  "patches_sha": "44773257e6bb5468",
+  "image": "ghcr.io/secunit404/bookorbit-patched:v3.12.0",
+  "tag": "v3.12.0",
+  "upstream": "bookorbit/bookorbit@v3.12.0",
+  "patches_sha": "953290fe6fd17f1f",
   "applied": [
     "audiobook-assembly",
     "direct-download-score",
     "whats-new",
     "request-push"
   ],
-  "built_at": "2026-12-01T22:52:15Z"
+  "built_at": "2026-12-08T10:24:22Z"
 }
