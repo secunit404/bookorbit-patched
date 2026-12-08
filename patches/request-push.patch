@@ -344,10 +344,10 @@ index 8951d03..bf2cf81 100644
    </div>
  </template>
 diff --git a/client/src/locales/en.json b/client/src/locales/en.json
-index 1432b96..dc4f5b5 100644
+index 2c3b9b7..5bc65d1 100644
 --- a/client/src/locales/en.json
 +++ b/client/src/locales/en.json
-@@ -4484,7 +4484,8 @@
+@@ -4530,7 +4530,8 @@
          "tabs": {
            "sources": "Sources",
            "clients": "Download clients",
@@ -357,7 +357,7 @@ index 1432b96..dc4f5b5 100644
          },
          "loading": "Loading download clients...",
          "clients": "Download clients",
-@@ -4972,6 +4973,46 @@
+@@ -5050,6 +5051,46 @@
              "preferredHint": "Keep only the format that sits highest in the destination library's format priority."
            }
          },
@@ -477,7 +477,7 @@ index 0000000..3f30aeb
 +  NotificationType.BookRequestNeedsRelease,
 +];
 diff --git a/packages/types/src/index.ts b/packages/types/src/index.ts
-index ccf5189..19b406c 100644
+index e1661e9..ec857e3 100644
 --- a/packages/types/src/index.ts
 +++ b/packages/types/src/index.ts
 @@ -46,6 +46,7 @@ export * from "./koreader";
@@ -576,10 +576,10 @@ index 0000000..1d9940e
 +  }
 +}
 diff --git a/server/src/modules/book-request/book-request.module.ts b/server/src/modules/book-request/book-request.module.ts
-index 7eb6a7f..cc2d4f6 100644
+index 59fa2da..9999562 100644
 --- a/server/src/modules/book-request/book-request.module.ts
 +++ b/server/src/modules/book-request/book-request.module.ts
-@@ -12,6 +12,7 @@ import { UploadModule } from '../upload/upload.module';
+@@ -13,6 +13,7 @@ import { UploadModule } from '../upload/upload.module';
  import { UserModule } from '../user/user.module';
  import { BookRequestAdminController } from './book-request-admin.controller';
  import { BookRequestAutomationController } from './book-request-automation.controller';
@@ -587,7 +587,7 @@ index 7eb6a7f..cc2d4f6 100644
  import { BookRequestAttributionService } from './book-request-attribution.service';
  import { BookRequestController } from './book-request.controller';
  import { BookRequestSelfFulfilController } from './book-request-self-fulfil.controller';
-@@ -23,6 +24,8 @@ import { BookRequestRepository } from './book-request.repository';
+@@ -24,6 +25,8 @@ import { BookRequestRepository } from './book-request.repository';
  import { BookRequestService } from './book-request.service';
  import { BookRequestSetupFlow } from './book-request.setup-flow';
  import { RequestCredentialService } from './request-credential.service';
@@ -596,7 +596,7 @@ index 7eb6a7f..cc2d4f6 100644
  import { RequestDownloadJobRepository } from './request-download-job.repository';
  import { RequestDownloadJobSource } from './request-download-job-source';
  import { DOWNLOAD_CLIENT_ADAPTERS } from './download-clients/download-client-adapter';
-@@ -96,6 +99,7 @@ import { RequestWatchdogService } from './fulfillment/request-watchdog.service';
+@@ -103,6 +106,7 @@ import { RequestWatchdogService } from './fulfillment/request-watchdog.service';
      BookRequestSelfFulfilController,
      BookRequestAdminController,
      BookRequestAutomationController,
@@ -604,7 +604,7 @@ index 7eb6a7f..cc2d4f6 100644
      DownloadClientController,
      IndexerController,
      IndexerManagerController,
-@@ -112,6 +116,8 @@ import { RequestWatchdogService } from './fulfillment/request-watchdog.service';
+@@ -119,6 +123,8 @@ import { RequestWatchdogService } from './fulfillment/request-watchdog.service';
      RequestCredentialService,
      RequestDownloadJobRepository,
      RequestDownloadJobSource,

@@ -1,8 +1,8 @@
 diff --git a/Dockerfile b/Dockerfile
-index d6ebf4a..ebe0ea7 100644
+index d63245a..270735f 100644
 --- a/Dockerfile
 +++ b/Dockerfile
-@@ -50,6 +50,8 @@ WORKDIR /app
+@@ -53,6 +53,8 @@ WORKDIR /app
  
  ARG APP_VERSION=dev
  ENV APP_VERSION=${APP_VERSION}

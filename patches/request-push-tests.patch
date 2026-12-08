@@ -212,10 +212,10 @@ index 193e503..828d296 100644
 +  });
 +});
 diff --git a/server/src/modules/book-request/book-request.service.test.ts b/server/src/modules/book-request/book-request.service.test.ts
-index cae5959..bd560df 100644
+index cdc747a..6b8916b 100644
 --- a/server/src/modules/book-request/book-request.service.test.ts
 +++ b/server/src/modules/book-request/book-request.service.test.ts
-@@ -145,7 +145,13 @@ function makeService(
+@@ -158,7 +158,13 @@ function makeService(
      hasAnyContentFilters: vi.fn().mockResolvedValue(new Set<number>()),
      findExemptUserIds: vi.fn().mockResolvedValue(new Set<number>()),
    };

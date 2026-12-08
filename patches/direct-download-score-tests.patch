@@ -1,5 +1,5 @@
 diff --git a/server/src/modules/book-request/indexers/indexer-search.service.test.ts b/server/src/modules/book-request/indexers/indexer-search.service.test.ts
-index 30f99bc..f46c3bb 100644
+index 6159b2d..064b26b 100644
 --- a/server/src/modules/book-request/indexers/indexer-search.service.test.ts
 +++ b/server/src/modules/book-request/indexers/indexer-search.service.test.ts
 @@ -254,6 +254,24 @@ describe('IndexerSearchService', () => {
@@ -28,10 +28,10 @@ index 30f99bc..f46c3bb 100644
      const torznab = { search: vi.fn().mockResolvedValue([release()]) };
      const archive = { search: vi.fn().mockRejectedValue(new Error('tracker is offline')) };
 diff --git a/server/src/modules/book-request/indexers/release-scoring.test.ts b/server/src/modules/book-request/indexers/release-scoring.test.ts
-index d98b475..358531e 100644
+index 1cfe3e0..604616f 100644
 --- a/server/src/modules/book-request/indexers/release-scoring.test.ts
 +++ b/server/src/modules/book-request/indexers/release-scoring.test.ts
-@@ -334,6 +334,15 @@ describe('scoreRelease', () => {
+@@ -396,6 +396,15 @@ describe('scoreRelease', () => {
      expect(scored.reasons.some((reason) => reason.code === 'seeders')).toBe(false);
    });
  

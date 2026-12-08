@@ -1,32 +1,32 @@
 diff --git a/client/src/locales/en.json b/client/src/locales/en.json
-index df88968..e3ee6c3 100644
+index e3f9d90..2c3b9b7 100644
 --- a/client/src/locales/en.json
 +++ b/client/src/locales/en.json
-@@ -7478,6 +7478,7 @@
+@@ -12170,6 +12170,7 @@
          "expectedSize": "Plausible size",
          "suspiciousSize": "Unlikely size {detail}",
          "seeders": "{detail} seeders",
 +        "directDownload": "Direct download",
          "freeleech": "Freeleech",
-         "likelySeveralBooks": "{detail} files, may be several books"
-       },
+         "likelySeveralBooks": "{detail} files, may be several books",
+         "abridged": "Abridged"
 diff --git a/packages/types/src/indexer.ts b/packages/types/src/indexer.ts
-index c8b4e3b..e4a8de1 100644
+index 58db0b2..10a8479 100644
 --- a/packages/types/src/indexer.ts
 +++ b/packages/types/src/indexer.ts
-@@ -369,6 +369,7 @@ export const RELEASE_SCORE_REASONS = [
+@@ -372,6 +372,7 @@ export const RELEASE_SCORE_REASONS = [
    "expectedSize",
    "suspiciousSize",
    "seeders",
 +  "directDownload",
    "freeleech",
    "likelySeveralBooks",
- ] as const;
+   "abridged",
 diff --git a/server/src/modules/book-request/indexers/indexer-search.service.ts b/server/src/modules/book-request/indexers/indexer-search.service.ts
-index 49ede6c..54c3423 100644
+index 68dc8a2..b9e5c6d 100644
 --- a/server/src/modules/book-request/indexers/indexer-search.service.ts
 +++ b/server/src/modules/book-request/indexers/indexer-search.service.ts
-@@ -102,6 +102,7 @@ export class IndexerSearchService {
+@@ -113,6 +113,7 @@ export class IndexerSearchService {
      for (const { config, releases, query: indexerQuery, failure, error } of outcomes) {
        const seedsBack = this.registry.seedsBack(config.adapterType);
        const delivery = this.registry.delivery(config.adapterType);
@@ -34,7 +34,7 @@ index 49ede6c..54c3423 100644
        if (failure) {
          statuses.push({
            indexerId: config.id,
-@@ -140,7 +141,11 @@ export class IndexerSearchService {
+@@ -151,7 +152,11 @@ export class IndexerSearchService {
            if (candidates.has(key)) continue;
  
            candidates.set(key, candidate);
@@ -48,10 +48,10 @@ index 49ede6c..54c3423 100644
          }
        } catch (error) {
 diff --git a/server/src/modules/book-request/indexers/release-scoring.ts b/server/src/modules/book-request/indexers/release-scoring.ts
-index 5f718b4..8718d15 100644
+index e2ccb78..a393795 100644
 --- a/server/src/modules/book-request/indexers/release-scoring.ts
 +++ b/server/src/modules/book-request/indexers/release-scoring.ts
-@@ -175,7 +175,12 @@ export interface ScoredRelease {
+@@ -177,7 +177,12 @@ export interface ScoredRelease {
    reasons: ReleaseScoreReason[];
  }
  
@@ -65,7 +65,7 @@ index 5f718b4..8718d15 100644
    const reasons: ReleaseScoreReason[] = [];
  
    reasons.push(matchReason(candidate, request));
-@@ -184,7 +189,9 @@ export function scoreRelease(candidate: ReleaseCandidate, request: ScoringReques
+@@ -186,7 +191,9 @@ export function scoreRelease(candidate: ReleaseCandidate, request: ScoringReques
    const sizeReason = sizeReasonFor(candidate, request);
    if (sizeReason) reasons.push(sizeReason);
  

@@ -1,8 +1,8 @@
 diff --git a/packages/plugin-api/src/index.ts b/packages/plugin-api/src/index.ts
-index f857013..d23a44b 100644
+index 3c4c849..7097792 100644
 --- a/packages/plugin-api/src/index.ts
 +++ b/packages/plugin-api/src/index.ts
-@@ -144,6 +144,32 @@ export interface PluginReleaseFile {
+@@ -213,6 +213,32 @@ export interface PluginReleaseFile {
    fileName: string;
    sizeBytes: number | null;
    format: string;
@@ -507,10 +507,10 @@ index f6e2cca..0784017 100644
  
    /**
 diff --git a/server/src/modules/book-request/fulfillment/request-fulfillment.service.ts b/server/src/modules/book-request/fulfillment/request-fulfillment.service.ts
-index 0384c98..47da512 100644
+index d693849..0d65487 100644
 --- a/server/src/modules/book-request/fulfillment/request-fulfillment.service.ts
 +++ b/server/src/modules/book-request/fulfillment/request-fulfillment.service.ts
-@@ -70,6 +70,7 @@ import { IndexerRegistry } from '../indexers/indexer-registry';
+@@ -72,6 +72,7 @@ import { IndexerRegistry } from '../indexers/indexer-registry';
  import { IndexerSearchService } from '../indexers/indexer-search.service';
  import { interpretRelease, type ReleaseFileInput, type ReleasePlan } from '../../scanner/lib/release-plan';
  import { resolveFormat } from '../indexers/release-scoring';
@@ -518,7 +518,7 @@ index 0384c98..47da512 100644
  import { BookRequestDownloadRepository } from './book-request-download.repository';
  import { DirectDownloadService, stagedDirectFileName } from './direct-download.service';
  import { infoHashFromMagnet, magnetDisplayName, MAX_TORRENT_FILE_BYTES, torrentMetadataFromFile, type TorrentFileMetadata } from './torrent.utils';
-@@ -297,6 +298,7 @@ export class RequestFulfillmentService {
+@@ -306,6 +307,7 @@ export class RequestFulfillmentService {
            fileUrl: directUrl as string,
            fileName: directFileName as string,
            clientKey: grab.clientKey,
@@ -526,7 +526,7 @@ index 0384c98..47da512 100644
          });
        } else {
          const config = await this.clients.resolveConfig(client.id);
-@@ -698,6 +700,7 @@ export class RequestFulfillmentService {
+@@ -710,6 +712,7 @@ export class RequestFulfillmentService {
          source: 'direct_url',
          fileUrl: file.url,
          fileName,
@@ -534,7 +534,7 @@ index 0384c98..47da512 100644
          // A digest of the URL, because there is no infohash and the poll loop still needs a key.
          clientKey: createHash('sha1').update(file.url).digest('hex'),
          releaseFormat: file.format.slice(0, 20),
-@@ -976,6 +979,7 @@ interface ParsedGrab {
+@@ -988,6 +991,7 @@ interface ParsedGrab {
    nzbFileName?: string;
    fileUrl?: string;
    fileName?: string;
@@ -543,10 +543,10 @@ index 0384c98..47da512 100644
    /** The size of what the release carries, which a magnet does not state. */
    releaseSizeBytes: number | null;
 diff --git a/server/src/modules/book-request/indexers/indexer-adapter.ts b/server/src/modules/book-request/indexers/indexer-adapter.ts
-index d70a4fe..1e1263d 100644
+index 6696e66..9ef3ed4 100644
 --- a/server/src/modules/book-request/indexers/indexer-adapter.ts
 +++ b/server/src/modules/book-request/indexers/indexer-adapter.ts
-@@ -11,6 +11,8 @@ import type {
+@@ -12,6 +12,8 @@ import type {
    ReleaseAudioInfo,
  } from '@bookorbit/types';
  
@@ -555,7 +555,7 @@ index d70a4fe..1e1263d 100644
  /** An indexer row with its credential already decrypted. Never logged, never returned over HTTP. */
  export interface ResolvedIndexerConfig {
    id: number;
-@@ -168,6 +170,7 @@ export interface ReleaseFile {
+@@ -205,6 +207,7 @@ export interface ReleaseFile {
    /** Known here even where the search could not state one, since a single file has a real size. */
    sizeBytes: number | null;
    format: string;
@@ -564,18 +564,18 @@ index d70a4fe..1e1263d 100644
  
  /** What a credentialed torrent download endpoint resolves to after redirects are followed. */
 diff --git a/server/src/modules/book-request/indexers/plugins/plugin-host.ts b/server/src/modules/book-request/indexers/plugins/plugin-host.ts
-index e14ab25..05bd7df 100644
+index e850954..8c88506 100644
 --- a/server/src/modules/book-request/indexers/plugins/plugin-host.ts
 +++ b/server/src/modules/book-request/indexers/plugins/plugin-host.ts
-@@ -18,6 +18,7 @@ import { withDeadline } from '../../../../common/utils/with-deadline.utils';
- import { ensureSafeUrl, RemoteHostResolutionException } from '../../../../common/utils/ssrf.utils';
+@@ -20,6 +20,7 @@ import { ensureSafeUrl, RemoteHostResolutionException } from '../../../../common
+ import { sniffImageType } from '../../../metadata-http-provider/http-provider.client';
  import { buildSearchText } from '../search-text';
  import { MAX_TORRENT_FILE_BYTES } from '../../fulfillment/torrent.utils';
 +import { sanitizeAudiobookAssembly } from '../../fulfillment/audiobook-assembly';
  import type { IndexerCredentialStore } from '../indexer-credential-store';
  import {
    IndexerSearchException,
-@@ -141,7 +142,9 @@ export class PluginIndexerAdapter implements IndexerAdapter {
+@@ -163,7 +164,9 @@ export class PluginIndexerAdapter implements IndexerAdapter {
          }
          throw error;
        }
