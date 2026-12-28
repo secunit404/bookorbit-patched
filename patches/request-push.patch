@@ -477,17 +477,17 @@ index 0000000..3f30aeb
 +  NotificationType.BookRequestNeedsRelease,
 +];
 diff --git a/packages/types/src/index.ts b/packages/types/src/index.ts
-index e1661e9..ec857e3 100644
+index 7b262c8..5a55c3a 100644
 --- a/packages/types/src/index.ts
 +++ b/packages/types/src/index.ts
-@@ -46,6 +46,7 @@ export * from "./koreader";
+@@ -49,6 +49,7 @@ export * from "./koreader";
  export * from "./book-dock";
  export * from "./book-request";
  export * from "./book-request-automation";
 +export * from "./book-request-push";
  export * from "./book-request-destination";
+ export * from "./book-request-narrator";
  export * from "./book-request-preferences";
- export * from "./book-request-profile";
 diff --git a/server/src/modules/book-request/book-request-notifier.service.ts b/server/src/modules/book-request/book-request-notifier.service.ts
 index 7cf4c0b..2cb6f95 100644
 --- a/server/src/modules/book-request/book-request-notifier.service.ts
