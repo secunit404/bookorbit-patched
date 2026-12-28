@@ -1,9 +1,9 @@
 diff --git a/server/src/modules/release-notes/release-notes.service.test.ts b/server/src/modules/release-notes/release-notes.service.test.ts
-index 399c88b..552d3b2 100644
+index 87c8093..be901a3 100644
 --- a/server/src/modules/release-notes/release-notes.service.test.ts
 +++ b/server/src/modules/release-notes/release-notes.service.test.ts
-@@ -114,3 +114,70 @@ describe('ReleaseNotesService.getSince', () => {
-     expect(res.releases[0].highlights).toHaveLength(1);
+@@ -159,3 +159,70 @@ describe('ReleaseNotesService loading', () => {
+     await expect(service.getAll(1)).resolves.toMatchObject({ releases: [{ version: 'v1.1.0' }] });
    });
  });
 +

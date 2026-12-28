@@ -149,7 +149,7 @@ index 1c7c0b6..fc122ce 100644
      const wrapper = mountPage('nonsense')
  
 diff --git a/server/src/modules/book-request/book-request-notifier.service.test.ts b/server/src/modules/book-request/book-request-notifier.service.test.ts
-index 193e503..828d296 100644
+index ca39290..6ae51c8 100644
 --- a/server/src/modules/book-request/book-request-notifier.service.test.ts
 +++ b/server/src/modules/book-request/book-request-notifier.service.test.ts
 @@ -19,9 +19,11 @@ function makeNotifier(
@@ -165,8 +165,8 @@ index 193e503..828d296 100644
      repo,
      libraries,
      contentFilters,
-@@ -127,3 +129,45 @@ describe('BookRequestNotifier.notifyBookAvailable content restrictions', () => {
-     expect(notifications.notify).toHaveBeenCalledWith(expect.objectContaining({ actionUrl: '/book/55', scope: { kind: 'user', userId: 3 } }));
+@@ -134,3 +136,45 @@ describe('requestLink', () => {
+     expect(requestLink(7, true)).toBe('/requests/7?tab=mine');
    });
  });
 +
@@ -212,10 +212,10 @@ index 193e503..828d296 100644
 +  });
 +});
 diff --git a/server/src/modules/book-request/book-request.service.test.ts b/server/src/modules/book-request/book-request.service.test.ts
-index cdc747a..6b8916b 100644
+index dc9965a..0aedc67 100644
 --- a/server/src/modules/book-request/book-request.service.test.ts
 +++ b/server/src/modules/book-request/book-request.service.test.ts
-@@ -158,7 +158,13 @@ function makeService(
+@@ -159,7 +159,13 @@ function makeService(
      hasAnyContentFilters: vi.fn().mockResolvedValue(new Set<number>()),
      findExemptUserIds: vi.fn().mockResolvedValue(new Set<number>()),
    };
